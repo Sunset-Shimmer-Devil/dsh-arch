@@ -21,3 +21,7 @@
 ```
 
 > 说明：架构图基于当时已安装应用的 `app.asar` 静态解析与本机运行目录整理，具体版本和核验记录见主文档与 `verification.md`。
+
+## 许可
+
+MIT（见 [LICENSE](LICENSE)）。
