@@ -1,0 +1,103 @@
+%% DSH Desktop 全景架构（主图）
+%% 读法：从上往下 = 从你看到的窗口，一层层看到引擎和硬盘。
+%% 实线 = 调用/启动；虚线 = 转发/注入这类辅助关系。
+flowchart TB
+  classDef entry fill:#E8F1FF,stroke:#2563EB,stroke-width:2px,color:#0B2E6B
+  classDef shell fill:#FFF3E5,stroke:#C2410C,stroke-width:2px,color:#5A2600
+  classDef boot  fill:#F3E8FF,stroke:#7C3AED,stroke-width:2px,color:#3B1D6E
+  classDef core  fill:#E9F9EE,stroke:#15803D,stroke-width:2px,color:#0D3B1D
+  classDef trans fill:#E6FBFB,stroke:#0F766E,stroke-width:2px,color:#064E4A
+  classDef ui    fill:#FDE8F3,stroke:#BE185D,stroke-width:2px,color:#5C0B2A
+  classDef outr  fill:#F4F4F5,stroke:#52525B,stroke-width:2px,color:#27272A
+  classDef dat   fill:#FEFCE8,stroke:#A16207,stroke-width:2px,color:#4A3300
+
+  subgraph L1["① 入口 · 你直接摸到的"]
+    direction LR
+    W1["🖥️ 桌面窗口<br/>先显示本地外壳页 dsh-desktop://"]
+    W2["🌐 浏览器<br/>直接访问引擎网址"]
+    W3["📱 手机<br/>扫码配对"]
+  end
+
+  subgraph L2["② 桌面外壳 · Electron 应用本体（不含 AI）"]
+    direction LR
+    S1["主进程<br/>窗口 / 菜单 / 自动更新<br/>托管页面 + 转发 /api"]
+    S2["自愈系统<br/>独立安全模式 profile<br/>插件救援 / 回滚"]
+    S3["远程通道<br/>把引擎网址转发给手机"]
+    S4["预加载桥<br/>桌面能力 → 网页"]
+  end
+
+  subgraph L3["③ 启动器 · 负责把引擎拉起来"]
+    direction LR
+    B1["harness-node-entry.mjs<br/>让 Electron 以 Node 身份跑"]
+    B2["dsh 命令行<br/>网页版配置 + 桌面补丁"]
+  end
+
+  subgraph L4["④ 引擎内核 · Cordis 插件容器（静态装配约 200 条）"]
+    direction LR
+    C1["会话服务<br/>每步先写日志"]
+    C2["代理循环<br/>想 → 动手 → 再看 → 再想"]
+    C3["工具库<br/>27 组：文件 / 命令 / 搜索 / 子代理"]
+    C4["模型接口<br/>DeepSeek 等"]
+    C5["记忆与压缩<br/>太长就摘要"]
+    C6["权限与沙箱<br/>先问再做、写入围栏"]
+    C1 --> C2
+    C2 --> C3
+    C2 --> C4
+    C2 --> C5
+    C3 -.每次动手前.-> C6
+  end
+
+  subgraph L5["⑤ 通信层 · 前后端唯一的通道"]
+    direction LR
+    T1["引擎本地网址<br/>127.0.0.1:43129<br/>被占用才临时换"]
+    T2["/api 网关<br/>请求走 HTTP<br/>进度走 WebSocket"]
+  end
+
+  subgraph L6["⑥ 界面插件 · 浏览器里跑的 React（窗口里看到的就是它）"]
+    direction LR
+    U1["布局 / 侧栏 / 会话"]
+    U2["工具卡片 / 计划 / 任务"]
+    U3["终端 / 文件树 / 文档预览"]
+  end
+
+  subgraph L7["⑦ 外面的世界"]
+    direction LR
+    O1["DeepSeek 模型 API"]
+    O2["MCP 第三方工具"]
+    O3["你的电脑<br/>文件 / 命令 / Office"]
+    O4["插件市场<br/>装好即成为新的一层"]
+  end
+
+  subgraph L8["⑧ DSH_HOME · 硬盘上的家"]
+    direction LR
+    D1["会话日志 JSONL"]
+    D2["设置与登录凭证"]
+    D3["profiles/web<br/>插件与配置"]
+  end
+
+  W1 --> S1
+  S1 --> B1
+  B1 --> B2
+  B2 --> C1
+  S2 -.启动失败时接管.-> B2
+  S1 -.页面请求转发.-> T2
+  S3 -.隧道转发.-> T1
+  W2 --> T1
+  W3 -.扫码配对.-> S3
+  T1 --- T2
+  C1 <--> T2
+  T2 <--> U1
+  C4 --> O1
+  C2 --> O2
+  C3 --> O3
+  C1 <--> D1
+  C1 <--> D2
+
+  class W1,W2,W3 entry
+  class S1,S2,S3,S4 shell
+  class B1,B2 boot
+  class C1,C2,C3,C4,C5,C6 core
+  class T1,T2 trans
+  class U1,U2,U3 ui
+  class O1,O2,O3,O4 outr
+  class D1,D2,D3 dat

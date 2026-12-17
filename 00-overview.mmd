@@ -1,0 +1,37 @@
+%% DSH Desktop · 一眼看懂版（主图）
+%% 读法：从上往下 = 从你看到的窗口，一层层看到引擎和硬盘。
+flowchart TB
+  classDef entry fill:#E8F1FF,stroke:#2563EB,stroke-width:2px,color:#0B2E6B
+  classDef shell fill:#FFF3E5,stroke:#C2410C,stroke-width:2px,color:#5A2600
+  classDef boot  fill:#F3E8FF,stroke:#7C3AED,stroke-width:2px,color:#3B1D6E
+  classDef core  fill:#E9F9EE,stroke:#15803D,stroke-width:2px,color:#0D3B1D
+  classDef trans fill:#E6FBFB,stroke:#0F766E,stroke-width:2px,color:#064E4A
+  classDef ui    fill:#FDE8F3,stroke:#BE185D,stroke-width:2px,color:#5C0B2A
+  classDef outr  fill:#F4F4F5,stroke:#52525B,stroke-width:2px,color:#27272A
+  classDef dat   fill:#FEFCE8,stroke:#A16207,stroke-width:2px,color:#4A3300
+
+  L1["① 入口 · 你直接摸到的<br/>桌面窗口 · 浏览器 · 手机"]
+  L2["② 桌面外壳 Electron（不含 AI）<br/>开窗 · 自愈 · 更新<br/>隧道 · 预加载桥"]
+  L3["③ 启动器<br/>harness-node-entry.mjs<br/>→ dsh web + 桌面补丁"]
+  L4["④ 引擎内核 · 静态装配约 200 条<br/>会话 · 代理循环 · 27 组工具<br/>模型接口 · 权限沙箱"]
+  L5["⑤ 通信层<br/>引擎网址 127.0.0.1:43129<br/>/api 网关（HTTP + WebSocket）"]
+  L6["⑥ 界面插件 · 65 个 React 界面<br/>窗口里看到的一切都是它们画的"]
+  L7["⑦ 外面的世界<br/>DeepSeek 模型 · MCP 工具<br/>你的电脑 · 插件市场"]
+  L8["⑧ DSH_HOME 硬盘上的家<br/>会话日志 · 凭证设置 · profiles/web"]
+
+  L1 --> L2
+  L2 --> L3
+  L3 --> L4
+  L4 <--> L5
+  L5 <--> L6
+  L4 <--> L7
+  L4 <--> L8
+
+  class L1 entry
+  class L2 shell
+  class L3 boot
+  class L4 core
+  class L5 trans
+  class L6 ui
+  class L7 outr
+  class L8 dat

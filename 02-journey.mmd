@@ -1,0 +1,34 @@
+%% DSH Desktop · 一次对话的完整旅程
+%% 读法：竖线是参与者；实线箭头=主动请求，虚线箭头=返回结果。
+sequenceDiagram
+    autonumber
+    actor U as 你
+    participant UI as 界面插件（浏览器里的 React）
+    participant GW as /api 网关
+    participant SS as 会话服务
+    participant AL as 代理循环
+    participant LLM as DeepSeek 模型
+    participant TL as 工具
+    participant PC as 你的电脑
+    participant LOG as 会话日志
+
+    U->>UI: 打一句话，回车
+    UI->>GW: 发消息（HTTP RPC）
+    GW->>SS: 追加一条「用户消息」事件
+    SS->>LOG: 先写盘，再执行
+    GW->>AL: 唤醒代理
+    AL->>SS: 读最近上下文
+    AL->>LLM: 发上下文 + 可用工具清单
+    LLM-->>AL: 我要先读一下这个文件
+    AL->>TL: 执行工具调用
+    TL->>PC: 读文件 / 跑命令
+    PC-->>TL: 结果
+    TL-->>AL: 工具结果
+    AL->>SS: 记录工具结果
+    AL->>LLM: 带着结果再问一次
+    LLM-->>AL: 最终回答（流式）
+    AL->>SS: 记录最终回答
+    SS-->>GW: 新事件
+    GW-->>UI: 实时进度（WebSocket）
+    UI-->>U: 屏幕上逐字出现
+    Note over AL,PC: 需要写文件、删东西或发消息时，<br/>会先被权限关卡拦下问你一句

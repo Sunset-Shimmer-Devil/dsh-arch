@@ -1,0 +1,30 @@
+%% DSH Desktop · 引擎内核里约 200 条装配怎么分工
+%% 读法：中间是内核，向外 7 条分支是 7 类插件；每条分支下方是真实包名。
+flowchart LR
+  classDef root fill:#0D3B1D,stroke:#15803D,stroke-width:3px,color:#FFFFFF
+  classDef g1 fill:#E9F9EE,stroke:#15803D,stroke-width:2px,color:#0D3B1D
+  classDef g2 fill:#E6FBFB,stroke:#0F766E,stroke-width:2px,color:#064E4A
+  classDef g3 fill:#EEF2FF,stroke:#4338CA,stroke-width:2px,color:#1E1B4B
+  classDef g4 fill:#FFF3E5,stroke:#C2410C,stroke-width:2px,color:#5A2600
+  classDef g5 fill:#FDE8F3,stroke:#BE185D,stroke-width:2px,color:#5C0B2A
+  classDef g6 fill:#F3E8FF,stroke:#7C3AED,stroke-width:2px,color:#3B1D6E
+  classDef g7 fill:#FEFCE8,stroke:#A16207,stroke-width:2px,color:#4A3300
+
+  ENG["引擎内核<br/>静态装配约 200 条"]
+
+  ENG --> G1["🧠 思考与调度<br/>dsh-agent · dsh-agent-loop · dsh-agent-preset<br/>dsh-subagent · dsh-workflow · dsh-goal · dsh-plan-mode"]
+  ENG --> G2["📒 记事与检索<br/>dsh-session · persistence-jsonl · query-sqlite<br/>projection · compaction · token-meter"]
+  ENG --> G3["💬 接模型<br/>dsh-llm · dsh-llm-deepseek · dsh-llm-retry"]
+  ENG --> G4["🛠️ 动手（工具，27 个）<br/>文件 read/write/edit/glob/grep · 命令 bash/pwsh/终端<br/>联网 web_search/web_fetch · 协作 subagent/todo/ask_user"]
+  ENG --> G5["🛡️ 兜底（安全与资源）<br/>权限预设 · 沙箱（bwrap / Windows ACL）<br/>凭证 · 设置 · 附件 · MCP · 技能 · Office"]
+  ENG --> G6["🔌 连前后端<br/>api-gateway（Typert Remote）· 10 个 api-* 控制器<br/>host-webserver · client-connection"]
+  ENG --> G7["🎨 界面（65 个 client-ui-*）<br/>client-modules 组装页面入口<br/>renderer / slots / theme / locale"]
+
+  class ENG root
+  class G1 g1
+  class G2 g2
+  class G3 g3
+  class G4 g4
+  class G5 g5
+  class G6 g6
+  class G7 g7

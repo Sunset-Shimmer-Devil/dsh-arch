@@ -1,0 +1,28 @@
+%% DSH Desktop · 插件是怎么一层层叠上去的（千层糕模型）
+%% 读法：从上往下叠加，后一层可以按 id 覆盖前一层；最后一层是桌面补丁，优先级最高。
+flowchart TB
+  classDef l1 fill:#E9F9EE,stroke:#15803D,stroke-width:2px,color:#0D3B1D
+  classDef l2 fill:#E6FBFB,stroke:#0F766E,stroke-width:2px,color:#064E4A
+  classDef l3 fill:#EEF2FF,stroke:#4338CA,stroke-width:2px,color:#1E1B4B
+  classDef l4 fill:#F3E8FF,stroke:#7C3AED,stroke-width:2px,color:#3B1D6E
+  classDef l5 fill:#FFF3E5,stroke:#C2410C,stroke-width:2px,color:#5A2600
+  classDef last fill:#FEFCE8,stroke:#A16207,stroke-width:2px,color:#4A3300
+  classDef side fill:#F4F4F5,stroke:#52525B,stroke-width:2px,color:#27272A
+
+  A["第 1 层 · dsh-base<br/>核心 97 条装配<br/>会话 / 代理 / 工具 / 模型 / 沙箱"] --> B["第 2 层 · dsh-web-app<br/>网页面 93 条装配<br/>网页服务 + 全套界面 + 4 个 Agent 预设"]
+  B --> C["第 3 层 · 你装的 bundle<br/>本机：dsh-pocket / 电脑操控<br/>Agent Teams / 便签墙 / 工作台"]
+  C --> D["第 4 层 · 你的补丁<br/>profiles/web/cordis.patch.yml<br/>（另有全局 $DSH_HOME/cordis.patch.yml）"]
+  D --> E["第 5 层 · 桌面补丁（最后落笔）<br/>dsh-desktop.patch.yml 13 条改动<br/>能改掉前面任何一行"]
+  E --> F["✅ 最终生效：约 200 条装配"]
+
+  P["4 个 Agent 预设<br/>standard / ptc / minimal / cordis"] -. 随第 2 层装入 .-> B
+  S["安全模式旁路<br/>独立 profile：desktop-safe-mode<br/>只装 base + web-app<br/>不读任何第三方插件"] -. 启动失败时改走 .-> A
+  M["市场补丁<br/>装了 dshmarket 才追加"] -. 条件追加 .-> E
+
+  class A l1
+  class B l2
+  class C l3
+  class D l4
+  class E l5
+  class F last
+  class P,S,M side

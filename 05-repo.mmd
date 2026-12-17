@@ -1,0 +1,23 @@
+%% DSH Desktop · 装好的应用长什么样（安装结构）
+%% 读法：Resources/ 是 .app 里的一个文件夹；app.asar 是压缩包，里面才是代码。
+flowchart TB
+  classDef root fill:#E8F1FF,stroke:#2563EB,stroke-width:2px,color:#0B2E6B
+  classDef pkg fill:#E9F9EE,stroke:#15803D,stroke-width:2px,color:#0D3B1D
+  classDef out fill:#FFF3E5,stroke:#C2410C,stroke-width:2px,color:#5A2600
+  classDef res fill:#F3E8FF,stroke:#7C3AED,stroke-width:2px,color:#3B1D6E
+  classDef nm fill:#EEF2FF,stroke:#4338CA,stroke-width:2px,color:#1E1B4B
+
+  R["🗂 DSH Desktop.app / Contents / Resources"]
+  R --> AS["app.asar · 412 MB<br/>真正的代码全在这个压缩包里"]
+  R --> HNE["harness-node-entry.mjs<br/>启动器"]
+  R --> PATCH["3 个桌面补丁 yml<br/>正常 / 安全模式 / 市场"]
+  R --> NAT["office-runtime + app.asar.unpacked<br/>离线 Office 引擎与原生模块"]
+
+  AS --> A1["package.json<br/>应用清单：DSH 相关 350 个包"]
+  AS --> A2["out/<br/>main/index.js 主进程<br/>preload/index.cjs 预加载桥"]
+  AS --> A3["node_modules/<br/>顶层 703 个包 · DSH 相关 350 个<br/>dsh 命令行 · dsh-base 97 条<br/>dsh-web-app 93 条 + 4 预设<br/>agent / session / tool / llm 零件<br/>65 个 client-ui-* · cordis 框架<br/>22 个 dsh.bundle · 11 个本地包"]
+
+  class R root
+  class AS pkg
+  class A1,A2,A3 nm
+  class HNE,PATCH,NAT res
